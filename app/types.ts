@@ -1,6 +1,3 @@
-export type HomeSectionId = "about";
-export type NavigationKey = HomeSectionId | "projects";
-
 export interface SiteHeroContent {
   title: string;
   subtitle: string;
@@ -49,18 +46,18 @@ export interface SiteProject {
   id: string;
   slug: string;
   title: string;
-  summary: string;
-  description: string;
-  tech: string[];
+  summary?: string;
+  description?: string;
+  tech?: string[];
   githubUrl?: string | null;
   liveUrl?: string | null;
   image?: string | null;
   featured: boolean;
   published: boolean;
   sortOrder: number;
-  year: number;
-  role: string;
-  status: string;
+  year?: number;
+  role?: string;
+  status?: string;
 }
 
 export interface SiteProjectsSection {
@@ -92,13 +89,6 @@ export interface SiteReachOutSection {
   title: string;
   description: string;
   lanes: ReachOutLane[];
-}
-
-export interface SiteNavigationItem {
-  key: NavigationKey;
-  label: string;
-  href: string;
-  visible: boolean;
 }
 
 export interface SiteSocialLink {

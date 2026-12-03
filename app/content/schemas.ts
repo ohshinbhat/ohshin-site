@@ -66,18 +66,18 @@ export const ProjectSchema = z.object({
   id: z.string().min(1),
   slug: z.string().min(1),
   title: z.string().min(1),
-  summary: z.string().min(1),
-  description: z.string().min(1),
-  tech: z.array(z.string().min(1)).min(1),
+  summary: z.string().min(1).optional(),
+  description: z.string().min(1).optional(),
+  tech: z.array(z.string().min(1)).min(1).optional(),
   githubUrl: z.string().url().nullable().optional(),
   liveUrl: z.string().url().nullable().optional(),
   image: z.string().min(1).nullable().optional(),
   featured: z.boolean(),
   published: z.boolean(),
   sortOrder: z.number().int().nonnegative(),
-  year: z.number().int().min(1900).max(2100),
-  role: z.string().min(1),
-  status: z.string().min(1),
+  year: z.number().int().min(1900).max(2100).optional(),
+  role: z.string().min(1).optional(),
+  status: z.string().min(1).optional(),
 });
 
 export const ProjectsSectionSchema = z.object({
@@ -109,13 +109,6 @@ export const ReachOutSectionSchema = z.object({
   title: z.string().min(1),
   description: z.string().min(1),
   lanes: z.array(ReachOutLaneSchema).min(1),
-});
-
-export const NavigationItemSchema = z.object({
-  key: z.enum(["about", "projects"]),
-  label: z.string().min(1),
-  href: z.string().min(1),
-  visible: z.boolean(),
 });
 
 export const SocialLinkSchema = z.object({

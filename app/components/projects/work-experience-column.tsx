@@ -1,8 +1,9 @@
-import { staggerDelay, surfaces, textStyles } from "../../config/ui";
+import { FaChevronDown } from "react-icons/fa6";
+import { surfaces, textStyles } from "../../config/ui";
 import type { SiteWorkExperience } from "../../types";
 import { cn } from "../../utils/cn";
+import { externalLinkProps } from "../../utils/link";
 import GlassSheen from "../ui/glass-sheen";
-import SectionHeadingRow from "../ui/section-heading-row";
 
 interface WorkExperienceColumnProps {
   title: string;
@@ -15,39 +16,58 @@ export default function WorkExperienceColumn({
 }: WorkExperienceColumnProps) {
   return (
     <section
-      className={cn(surfaces.workPanel, "motion-safe:[animation-delay:-3.7s] motion-safe:[animation-duration:12.9s]")}
+      aria-labelledby="work-experience-heading"
+      className={cn(surfaces.workPanel, "ring-accent/45")}
     >
       <GlassSheen className="left-[-45%] bg-white/[0.035] motion-safe:[animation-delay:-7.1s] motion-safe:[animation-duration:12.4s]" />
-      <SectionHeadingRow
-        title={title}
-        titleClassName={textStyles.panelTitle}
-      />
+      <h3 id="work-experience-heading" className={textStyles.panelTitle}>{title}</h3>
 
-      <div className="mt-6 grid gap-3">
-        {items.map((item, index) => (
-          <article
+      <div className="mt-5 grid gap-3">
+        {items.map((item) => (
+          <details
             key={item.id}
-            className="grid gap-3 rounded-[1.35rem] bg-theme-black/32 px-4 py-4 font-mono text-[0.82rem] leading-5 text-white/62 shadow-[0_12px_38px_rgba(0,0,0,0.16),inset_0_1px_0_rgba(255,255,255,0.08)] ring-1 ring-white/8 motion-safe:animate-work-reveal sm:grid-cols-[7.25rem_minmax(0,1fr)] sm:text-[0.88rem]"
-            style={{ animationDelay: staggerDelay(index, 120, 70) }}
+            className="group rounded-[1.35rem] bg-neutral-900 ring-1 ring-inset ring-white/10 open:ring-white/25"
           >
-            <div>
-              <p className="text-[0.64rem] uppercase tracking-[0.14em] text-white/46">
-                {item.periodLabel}
-              </p>
-              {item.location ? (
-                <p className="mt-2 text-[0.64rem] uppercase tracking-[0.14em] text-white/46">
-                  {item.location}
-                </p>
+            <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-3 rounded-[inherit] p-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:px-5 [&::-webkit-details-marker]:hidden">
+              <span className="flex min-w-0 flex-wrap items-start justify-between gap-x-6 gap-y-2">
+                <span className="min-w-0">
+                  <span className="block break-words text-lg font-semibold leading-tight text-white sm:text-xl">
+                    {item.company}
+                  </span>
+                  <span className="mt-1 block text-sm leading-5 text-white/75">{item.role}</span>
+                </span>
+                <span className="text-xs leading-5 text-white/60">
+                  {item.periodLabel}{item.location && ` · ${item.location}`}
+                </span>
+              </span>
+              <FaChevronDown aria-hidden="true" className="mt-1 size-3.5 text-white/65 group-open:rotate-180 motion-safe:transition-transform" />
+            </summary>
+
+            <div className="mx-4 grid gap-4 border-t border-white/10 py-4 text-sm leading-6 text-white/80 sm:mx-5">
+              {item.highlights.length > 0 ? (
+                <ul className="grid list-disc gap-2 pl-5 marker:text-white/50">
+                  {item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                </ul>
+              ) : (
+                <p>{item.summary}</p>
+              )}
+
+              {item.links.length > 0 ? (
+                <div>
+                  <p className="font-semibold text-white">Projects</p>
+                  <ul className="mt-2 flex flex-wrap gap-2">
+                    {item.links.map(({ label, url }) => (
+                      <li key={url}>
+                        <a href={url} {...externalLinkProps(url)} className="inline-flex rounded-full bg-white/5 px-3 py-1.5 text-white ring-1 ring-inset ring-white/15 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-accent">
+                          {label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ) : null}
             </div>
-
-            <div>
-              <h3 className="font-mono text-[0.96rem] font-semibold text-white sm:text-[1.02rem]">
-                {item.role}
-              </h3>
-              <p className="mt-1 text-white/86">{item.company}</p>
-            </div>
-          </article>
+          </details>
         ))}
       </div>
     </section>

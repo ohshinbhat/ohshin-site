@@ -1,65 +1,46 @@
 import { FaArrowUpRightFromSquare, FaGithub } from "react-icons/fa6";
-import { staggerDelay } from "../../config/ui";
 import type { SiteProject } from "../../types";
 
 interface ProjectCardProps {
   project: SiteProject;
-  revealIndex?: number;
-  serial?: string;
 }
 
-export default function ProjectCard({
-  project,
-  revealIndex = 0,
-  serial,
-}: ProjectCardProps) {
+export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <article
-      className="grid gap-4 rounded-[1.35rem] bg-theme-black/24 px-4 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] ring-1 ring-white/6 motion-safe:animate-work-reveal sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:px-5"
-      style={{ animationDelay: staggerDelay(revealIndex, 160, 80) }}
-    >
-      <div className="hidden pr-5 font-doto text-[1.6rem] font-black leading-none text-accent/80 sm:block">
-        {serial}
-      </div>
+    <article className="rounded-[1.15rem] bg-neutral-900 px-3.5 py-3 ring-1 ring-inset ring-white/10">
+      <div className="flex flex-wrap items-center justify-between gap-x-2">
+        <h4 className="min-w-0 break-words text-sm font-semibold text-white">{project.title}</h4>
 
-      <div className="min-w-0">
-        <div className="flex min-w-0 items-center gap-3">
-          {serial ? (
-            <span className="font-doto text-[1.4rem] font-black leading-none text-accent/80 sm:hidden">
-              {serial}
-            </span>
-          ) : null}
-          <h3 className="min-w-0 break-words font-doto text-[1.22rem] font-black uppercase leading-none tracking-section text-white sm:text-[1.82rem]">
-            {project.title}
-          </h3>
-        </div>
-        <p className="mt-3 max-w-[46ch] font-mono text-[0.74rem] leading-6 text-white/58 sm:text-[0.8rem]">
-          {project.summary}
-        </p>
-      </div>
-
-      <div className="flex h-full items-center gap-3 self-center justify-end text-white drop-shadow-[0_0_14px_rgba(255,255,255,0.18)] sm:justify-start">
-        {project.githubUrl ? (
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`${project.title} GitHub`}
-          >
-            <FaGithub className="h-7 w-7" />
-          </a>
-        ) : null}
-        {project.liveUrl ? (
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`${project.title} live site`}
-          >
-            <FaArrowUpRightFromSquare className="h-6 w-6" />
-          </a>
+        {project.githubUrl || project.liveUrl ? (
+          <div className="flex shrink-0 items-center gap-1 text-white/75">
+            {project.githubUrl ? (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${project.title} GitHub`}
+                className="inline-grid size-8 place-items-center rounded-md transition-colors hover:text-white focus-visible:text-white"
+              >
+                <FaGithub aria-hidden="true" className="size-4" />
+              </a>
+            ) : null}
+            {project.liveUrl ? (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${project.title} live site`}
+                className="inline-grid size-8 place-items-center rounded-md transition-colors hover:text-white focus-visible:text-white"
+              >
+                <FaArrowUpRightFromSquare aria-hidden="true" className="size-3.5" />
+              </a>
+            ) : null}
+          </div>
         ) : null}
       </div>
+      {project.summary ? (
+        <p className="mt-1 text-[0.8125rem] leading-5 text-white/65">{project.summary}</p>
+      ) : null}
     </article>
   );
 }

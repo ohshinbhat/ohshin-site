@@ -1,8 +1,6 @@
-import { useLocation, useNavigate } from "@remix-run/react";
 import { useEffect, useRef, useState } from "react";
 import type { ComponentType } from "react";
-import type { SiteNavigationItem, SiteSocialLink } from "../types";
-import DockNav from "./react-bits/dock-nav";
+import type { SiteSocialLink } from "../types";
 import { externalLinkProps } from "../utils/link";
 import {
   FaGithub,
@@ -13,8 +11,6 @@ import {
 } from "react-icons/fa6";
 
 interface SiteNavProps {
-  currentPage?: "home" | "work";
-  items: SiteNavigationItem[];
   socialLinks: SiteSocialLink[];
 }
 
@@ -37,33 +33,13 @@ const SOCIAL_ICON_CLASS_MAP: Record<string, string> = {
   x: "h-5 w-5 sm:h-5.5 sm:w-5.5",
 };
 
-export default function SiteNav({
-  currentPage = "home",
-  items,
-  socialLinks,
-}: SiteNavProps) {
-  const location = useLocation();
-  const navigate = useNavigate();
+export default function SiteNav({ socialLinks }: SiteNavProps) {
   const hideTimeoutRef = useRef<number | null>(null);
   const scrollFrameRef = useRef<number | null>(null);
   const [isDockHidden, setIsDockHidden] = useState(false);
-  const visibleItems = items.filter(
-    (item): item is SiteNavigationItem =>
-      item.visible && (item.key === "about" || item.key === "projects"),
-  );
   const visibleSocialLinks = socialLinks.filter((link) =>
     Object.hasOwn(SOCIAL_ICON_MAP, link.label.toLowerCase()),
   );
-
-  const activeKey = currentPage === "work" ? "projects" : "about";
-
-  useEffect(() => {
-    const frameId = window.requestAnimationFrame(() => {
-      setIsDockHidden(false);
-    });
-
-    return () => window.cancelAnimationFrame(frameId);
-  }, [location.pathname]);
 
   useEffect(() => {
     const nav = document.querySelector("header[data-site-nav]");
@@ -84,14 +60,6 @@ export default function SiteNav({
       window.removeEventListener("resize", updateNavHeight);
     };
   }, []);
-
-  useEffect(() => {
-    if (location.pathname === "/work" || location.pathname.startsWith("/work/")) {
-      if (location.hash === "#about") {
-        navigate("/#about", { replace: true });
-      }
-    }
-  }, [location.hash, location.pathname, navigate]);
 
   useEffect(() => {
     const updateDockVisibility = () => {
@@ -134,9 +102,13 @@ export default function SiteNav({
     };
   }, []);
 
+  if (visibleSocialLinks.length === 0) {
+    return null;
+  }
+
   return (
     <header
-      className={`pointer-events-none fixed inset-x-0 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-30 flex w-full justify-center px-2 transition-transform duration-300 ease-out sm:bottom-6 sm:px-3 ${
+      className={`pointer-events-none fixed inset-x-0 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-30 flex w-full justify-center px-2 sm:bottom-6 sm:px-3 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out ${
         isDockHidden ? "translate-y-[calc(100%+2rem)]" : "translate-y-0"
       }`}
       data-site-nav
@@ -152,41 +124,26 @@ export default function SiteNav({
         />
 
         <nav
-          aria-label="Primary"
-          className="relative flex max-w-full items-center justify-start gap-1 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] sm:justify-center sm:gap-1.5 sm:overflow-visible [&::-webkit-scrollbar]:hidden"
+          aria-label="Social links"
+          className="relative flex items-center justify-center gap-0.5 px-0.5 sm:gap-1 sm:px-1"
         >
-          <DockNav
-            items={visibleItems}
-            activeKey={activeKey}
-          />
-          {visibleSocialLinks.length > 0 ? (
-            <>
-              <span
-                aria-hidden="true"
-                className="h-7 w-px shrink-0 bg-white/10"
-              />
-              <div className="flex shrink-0 items-center gap-0.5 pr-0.5 sm:gap-1 sm:pr-1">
-                {visibleSocialLinks.map((link) => {
-                  const iconKey = link.label.toLowerCase();
-                  const Icon = SOCIAL_ICON_MAP[iconKey];
-                  const iconClassName =
-                    SOCIAL_ICON_CLASS_MAP[iconKey] ?? "h-6 w-6";
+          {visibleSocialLinks.map((link) => {
+            const iconKey = link.label.toLowerCase();
+            const Icon = SOCIAL_ICON_MAP[iconKey];
+            const iconClassName = SOCIAL_ICON_CLASS_MAP[iconKey] ?? "h-6 w-6";
 
-                  return (
-                    <a
-                      key={link.label}
-                      aria-label={link.label}
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/68 transition-colors duration-150 hover:text-white sm:h-11 sm:w-11"
-                      href={link.url}
-                      {...externalLinkProps(link.url)}
-                    >
-                      <Icon className={iconClassName} />
-                    </a>
-                  );
-                })}
-              </div>
-            </>
-          ) : null}
+            return (
+              <a
+                key={link.label}
+                aria-label={link.label}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/68 transition-colors duration-150 hover:text-white sm:h-11 sm:w-11"
+                href={link.url}
+                {...externalLinkProps(link.url)}
+              >
+                <Icon className={iconClassName} />
+              </a>
+            );
+          })}
         </nav>
       </div>
     </header>

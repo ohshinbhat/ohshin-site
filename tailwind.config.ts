@@ -39,24 +39,6 @@ const config: Config = {
         section: "0em",
       },
       keyframes: {
-        "work-reveal": {
-          "0%": {
-            opacity: "0",
-            transform: "translate3d(0,28px,0)",
-          },
-          "68%": {
-            opacity: "1",
-            transform: "translate3d(0,-2px,0)",
-          },
-          "100%": {
-            opacity: "1",
-            transform: "translate3d(0,0,0)",
-          },
-        },
-        "reach-pulse": {
-          "0%, 100%": { opacity: "0.24", transform: "scale(0.985)" },
-          "50%": { opacity: "0.58", transform: "scale(1.025)" },
-        },
         "reach-sweep": {
           "0%": { transform: "translateX(-120%)" },
           "100%": { transform: "translateX(120%)" },
@@ -84,8 +66,6 @@ const config: Config = {
         },
       },
       animation: {
-        "work-reveal": "work-reveal 900ms cubic-bezier(0.16, 1, 0.3, 1) both",
-        "reach-pulse": "reach-pulse 7.2s ease-in-out infinite",
         "reach-sweep": "reach-sweep 3.8s cubic-bezier(0.16, 1, 0.3, 1) infinite",
         "glass-breathe": "glass-breathe 11s cubic-bezier(0.45, 0, 0.2, 1) infinite",
         "glass-sheen": "glass-sheen 7.8s cubic-bezier(0.45, 0, 0.2, 1) infinite",

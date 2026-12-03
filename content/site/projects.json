@@ -51,6 +51,14 @@
       "year": 2026,
       "role": "macOS Engineer",
       "status": "Shipped"
+    },
+    {
+      "id": "textblu",
+      "slug": "textblu",
+      "title": "TextBlu",
+      "featured": false,
+      "published": true,
+      "sortOrder": 4
     }
   ]
 }

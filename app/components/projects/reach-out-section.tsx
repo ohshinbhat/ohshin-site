@@ -1,5 +1,5 @@
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
-import { staggerDelay, surfaces } from "../../config/ui";
+import { surfaces } from "../../config/ui";
 import type { SiteReachOutSection } from "../../types";
 import { externalLinkProps } from "../../utils/link";
 import GlassSheen from "../ui/glass-sheen";
@@ -10,26 +10,20 @@ interface ReachOutSectionProps {
 
 export default function ReachOutSection({ content }: ReachOutSectionProps) {
   return (
-    <section className={surfaces.reachOutPanel}>
+    <section aria-labelledby="work-contact-heading" className={surfaces.reachOutPanel}>
       <GlassSheen className="left-[-40%] bg-white/[0.035] motion-safe:[animation-delay:-6.4s] motion-safe:[animation-duration:12.7s]" />
-      <div
-        aria-hidden="true"
-        className="absolute -right-24 -top-24 -z-10 h-72 w-72 rounded-full bg-accent/24 blur-3xl motion-safe:animate-reach-pulse motion-safe:[animation-delay:-3.1s]"
-      />
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1fr)] lg:items-end">
-        <div>
-          <h2 className="font-doto text-[clamp(2.75rem,14vw,8rem)] font-black uppercase leading-[0.82] tracking-section text-white">
-            {content.title}
-          </h2>
-        </div>
-        <p className="max-w-[58ch] font-mono text-[0.82rem] leading-7 text-white/68 sm:text-[0.9rem] lg:justify-self-end">
+      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
+        <h3 id="work-contact-heading" className="font-doto text-[1.75rem] font-black uppercase leading-none tracking-section text-white sm:text-[2rem]">
+          {content.title}
+        </h3>
+        <p className="max-w-[65ch] text-sm leading-6 text-white/75">
           {content.description}
         </p>
       </div>
 
-      <div className="mt-7 grid gap-3 sm:mt-8 sm:gap-4 lg:grid-cols-3">
-        {content.lanes.map((lane, index) => {
+      <div className="mt-4 grid gap-3 lg:grid-cols-3">
+        {content.lanes.map((lane) => {
           const segments = lane.segments ?? [
             {
               actions: lane.actions,
@@ -41,24 +35,19 @@ export default function ReachOutSection({ content }: ReachOutSectionProps) {
           return (
             <article
               key={lane.id}
-              className="relative min-w-0 overflow-hidden rounded-[1.5rem] bg-theme-black/40 p-4 shadow-[0_18px_70px_rgba(0,0,0,0.24),inset_0_1px_0_rgba(255,255,255,0.10)] ring-1 ring-white/10 motion-safe:animate-work-reveal sm:rounded-[1.75rem] sm:p-6"
-              style={{ animationDelay: staggerDelay(index, 240, 90) }}
+              className="min-w-0 rounded-[1.15rem] bg-neutral-900 p-4 ring-1 ring-inset ring-white/10"
             >
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-px bg-white/48"
-              />
-              <div className="grid gap-7">
+              <div className="grid gap-4">
                 {segments.map((segment) => (
                   <div key={segment.title}>
-                    <h3 className="font-doto text-[2.25rem] font-black uppercase leading-[0.9] tracking-section text-white sm:text-[2.7rem]">
+                    <h4 className="text-sm font-semibold leading-snug text-white">
                       {segment.title}
-                    </h3>
-                    <p className="mt-5 font-mono text-[0.76rem] leading-6 text-white/62">
+                    </h4>
+                    <p className="mt-1.5 text-[0.8125rem] leading-5 text-white/65">
                       {segment.description}
                     </p>
 
-                    <div className="mt-7 flex flex-wrap gap-2">
+                    <div className="mt-3 flex flex-wrap gap-2">
                       {segment.actions.map((action) => (
                         <a
                           key={action.label}

@@ -3,14 +3,23 @@
   "items": [
     {
       "id": "software-engineer-upsurge-labs",
-      "role": "Software Engineer",
+      "role": "Design Engineer",
       "company": "Upsurge Labs",
-      "periodLabel": "Aug 2026 - Present",
-      "startDate": "2026-08-01",
-      "endDate": null,
-      "summary": "Software Engineer at Upsurge Labs.",
-      "highlights": [],
-      "links": [],
+      "periodLabel": "Jul 2026 - Nov 2026",
+      "startDate": "2026-07-01",
+      "endDate": "2026-11-01",
+      "summary": "Owned end-to-end design and engineering for Naksha as a solo contributor.",
+      "highlights": [
+        "Owned end-to-end design and engineering for Naksha as a solo contributor, supporting growth from 500 to 14,000 users and reaching 1,200+ daily active users in three months.",
+        "Built a Vedic birth-chart engine and shipped Ved, an AI assistant grounded in computed chart data, with streaming responses through OpenRouter and Cloudflare. It supported approximately 8,000 daily chat sessions.",
+        "Created a design system and reusable UI components, connecting Figma and Codex workflows to support consistent feature delivery.",
+        "Integrated design-system and API context into an in-house AI harness to automate bug fixes and deployments."
+      ],
+      "links": [
+        { "label": "naksha.social", "url": "https://naksha.social/" },
+        { "label": "gulab.ai", "url": "https://gulab.ai/" },
+        { "label": "zelta.in", "url": "https://zelta.in/" }
+      ],
       "published": true,
       "sortOrder": 0
     },
@@ -18,16 +27,18 @@
       "id": "software-development-engineer-dream11",
       "role": "Software Development Engineer",
       "company": "Dream11",
-      "periodLabel": "Nov 2024 - Present",
+      "periodLabel": "Nov 2024 - Jul 2026",
       "startDate": "2024-11-01",
-      "endDate": null,
-      "summary": "Shipped high-scale frontend features for Dream11’s 250M+ user app, owning product refinements, GraphQL contracts, UI implementation, integrations, releases, and migration work from React Native to Expo.",
+      "endDate": "2026-07-01",
+      "summary": "Delivered React Native features for Dream11’s 250M+ user platform and contributed to its Expo migration.",
       "highlights": [
-        "Built 8+ end-to-end features with animations, routing, pagination, pull-to-refresh, store, real-time AppSync and socket integrations, and privacy controls impacting 10M+ daily active users",
-        "Shipped MGMR with Expo and Tailcall, handling team creation and animated preview flows while supporting peak concurrency of 200k+ user creates",
-        "Owned GraphQL and Apollo integrations across the Dream11 app, monographQL, and microfrontend surfaces at roughly 1M+ average RPM, simplifying complex subgraphs",
-        "Built custom component libraries with Storybook and a tokens pipeline wired to design output, reducing repetitive styling changes across apps",
-        "Improved code quality and team velocity through cleanups, internal dev tools, profiling, and Retool-based no-code workflows for CMS operations"
+        "Delivered 8+ React Native features for Dream11’s 250M+ user platform, owning product refinements, UI, GraphQL contracts, integrations, and releases.",
+        "Built animations, navigation, pagination, pull-to-refresh, state management, and privacy controls. Integrated AppSync and WebSockets for an app serving 10M+ daily active users.",
+        "Shipped MGMR with Expo and Rust-based TailCall, including team creation and animated previews. Contributed to Dream11’s Expo migration.",
+        "Built a PRD-to-GraphQL AI workflow that turned product requirements and backend API specifications into schemas, queries, mutations, and integration code.",
+        "Developed the React Native experience for AI Teams, integrating an AI-powered system that generated teams on users’ behalf and recommended teams for selection.",
+        "Owned GraphQL and Apollo integrations across microfrontends, simplifying subgraph integration in a system averaging 1M+ requests per minute.",
+        "Built shared component libraries with Storybook and a design-token pipeline, reducing repetitive styling changes across apps."
       ],
       "location": "India",
       "links": [],
@@ -41,11 +52,9 @@
       "periodLabel": "Feb 2024 - Jul 2024",
       "startDate": "2024-02-01",
       "endDate": "2024-07-31",
-      "summary": "Engineered the frontend of two products from scratch, including RIMS, a medical research dashboard for healthcare clients.",
+      "summary": "Built React and Next.js frontends for RIMS, a medical research dashboard.",
       "highlights": [
-        "Built multifunctional web apps for clients including Apollo and DY Patil Hospitals",
-        "Worked with React, Next.js, Tailwind, WebSockets, and Flask",
-        "Shipped production-facing product foundations from zero to usable systems"
+        "Built React and Next.js frontends for RIMS, a medical research dashboard, and delivered apps for Apollo and DY Patil Hospitals using Tailwind CSS, WebSockets, and Flask."
       ],
       "location": "Remote",
       "links": [],
@@ -54,15 +63,14 @@
     },
     {
       "id": "frontend-dev-rewire",
-      "role": "Front-End Dev",
+      "role": "Frontend Developer",
       "company": "Rewire",
       "periodLabel": "Sep 2023 - Dec 2023",
       "startDate": "2023-09-01",
       "endDate": "2023-12-31",
-      "summary": "Engineered and maintained web experiences for the Rewire app across frontend UI and small REST APIs on user data.",
+      "summary": "Built and maintained web interfaces and REST APIs for user data.",
       "highlights": [
-        "Worked with React, Next.js, Tailwind CSS, AWS EC2, and Go",
-        "Shipped UI improvements and backend-adjacent API work in a fast-moving product environment"
+        "Built and maintained React and Next.js web interfaces and Go REST APIs for user data, using Tailwind CSS and AWS EC2."
       ],
       "location": "India",
       "links": [],
