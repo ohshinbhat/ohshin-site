@@ -16,6 +16,7 @@ const config: Config = {
         panel: "#0b0c0d",
         steel: "#161617",
         accent: "#D3170A",
+        "work-accent": "#F04438",
         cobalt: "#002855",
         muted: "#d4d4d4",
         glass: "rgba(20,24,31,0.18)",

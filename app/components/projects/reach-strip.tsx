@@ -42,14 +42,14 @@ function StatTooltip({ label, text }: { label: string; text: string }) {
         type="button"
         aria-label={`About ${label}`}
         aria-describedby={tooltipId}
-        className="inline-grid size-8 place-items-center rounded-full text-white/75 transition-colors hover:text-white focus-visible:text-white"
+        className="inline-grid size-11 shrink-0 place-items-center rounded-full text-white/70 hover:text-work-accent focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-work-accent motion-safe:transition-colors"
       >
         <FaCircleInfo aria-hidden="true" className="size-3.5" />
       </button>
       <span
         id={tooltipId}
         role="tooltip"
-        className="pointer-events-none absolute inset-x-1 bottom-full z-20 rounded-xl border border-white/15 bg-neutral-900 p-3 text-xs leading-5 text-white opacity-0 shadow-lg transition-opacity group-hover/tooltip:opacity-100 group-focus-within/tooltip:opacity-100"
+        className="pointer-events-none absolute inset-x-0 bottom-full z-20 mb-1 rounded-xl border border-white/20 bg-neutral-900 p-3 text-[0.8125rem] leading-5 text-white opacity-0 shadow-lg group-hover/tooltip:opacity-100 group-focus-within/tooltip:opacity-100 motion-safe:transition-opacity md:left-auto md:w-72"
       >
         {text}
       </span>
@@ -64,17 +64,17 @@ function ReachStatItem({ stat }: { stat: ReachStat }) {
   const linkProps = stat.href ? { href: stat.href, rel: "noreferrer", target: "_blank" } : {};
 
   return (
-    <li className="relative flex min-w-0 items-center gap-1 rounded-xl bg-neutral-900 pr-1 ring-1 ring-inset ring-white/10">
+    <li className="relative flex min-w-0 items-center rounded-xl bg-neutral-900/90 ring-1 ring-inset ring-white/10">
       <Tag
         {...linkProps}
-        className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-xl px-3 py-2 text-white/70 [&:is(a):hover]:text-white"
+        className="grid min-h-11 min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 rounded-xl px-3 py-2.5 text-white/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-work-accent motion-safe:transition-colors sm:grid-cols-1 sm:gap-y-1.5 sm:px-4 [&:is(a):hover]:bg-white/5 [&:is(a):hover]:text-white"
       >
-        <Icon aria-hidden="true" className="size-4 shrink-0" />
-        <span className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <span className="font-metric text-base leading-none tracking-tight text-white">
-            <AnimatedCount value={stat.numericValue} />
-          </span>
-          <span className="text-xs leading-tight capitalize">{label}</span>
+        <span className="flex min-w-0 items-center gap-2 text-[0.8125rem] leading-4 capitalize">
+          <Icon aria-hidden="true" className="size-3.5 shrink-0" />
+          {label}
+        </span>
+        <span className="font-metric text-lg leading-none tracking-tight text-neutral-100 tabular-nums">
+          <AnimatedCount value={stat.numericValue} />
         </span>
       </Tag>
       {stat.tooltip ? <StatTooltip label={stat.label} text={stat.tooltip} /> : null}
@@ -101,10 +101,10 @@ export default function ReachStrip({ stats }: ReachStripProps) {
 
   return (
     <section aria-labelledby="work-reach-heading" className={surfaces.reachPanel}>
-      <h3 id="work-reach-heading" className="font-doto text-xl font-black uppercase leading-none tracking-section text-white">
+      <h3 id="work-reach-heading" className="font-doto text-2xl font-black uppercase leading-none tracking-section text-neutral-100">
         reach
       </h3>
-      <ul className="grid min-w-0 gap-2 sm:grid-cols-3">
+      <ul className="grid min-w-0 gap-1.5 sm:grid-cols-3 sm:gap-2">
         {displayedStats.map(stat => (
           <ReachStatItem key={stat.id} stat={stat} />
         ))}

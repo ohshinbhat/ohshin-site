@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import type { SiteSocialLink } from "../types";
 import { externalLinkProps } from "../utils/link";
 import {
@@ -12,6 +12,7 @@ import {
 
 interface SiteNavProps {
   socialLinks: SiteSocialLink[];
+  inline?: boolean;
 }
 
 const SOCIAL_ICON_MAP: Record<
@@ -33,16 +34,14 @@ const SOCIAL_ICON_CLASS_MAP: Record<string, string> = {
   x: "h-5 w-5 sm:h-5.5 sm:w-5.5",
 };
 
-export default function SiteNav({ socialLinks }: SiteNavProps) {
+function FloatingSocialDock({ children }: { children: ReactNode }) {
+  const dockRef = useRef<HTMLElement>(null);
   const hideTimeoutRef = useRef<number | null>(null);
   const scrollFrameRef = useRef<number | null>(null);
   const [isDockHidden, setIsDockHidden] = useState(false);
-  const visibleSocialLinks = socialLinks.filter((link) =>
-    Object.hasOwn(SOCIAL_ICON_MAP, link.label.toLowerCase()),
-  );
 
   useEffect(() => {
-    const nav = document.querySelector("header[data-site-nav]");
+    const nav = dockRef.current;
 
     if (!nav) {
       return;
@@ -82,7 +81,7 @@ export default function SiteNav({ socialLinks }: SiteNavProps) {
     };
 
     const handleScroll = () => {
-      if (scrollFrameRef.current !== null) {
+      if (!dockRef.current?.offsetHeight || scrollFrameRef.current !== null) {
         return;
       }
 
@@ -102,13 +101,10 @@ export default function SiteNav({ socialLinks }: SiteNavProps) {
     };
   }, []);
 
-  if (visibleSocialLinks.length === 0) {
-    return null;
-  }
-
   return (
     <header
-      className={`pointer-events-none fixed inset-x-0 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-30 flex w-full justify-center px-2 sm:bottom-6 sm:px-3 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out ${
+      ref={dockRef}
+      className={`pointer-events-none fixed inset-x-0 bottom-6 z-30 hidden w-full justify-center px-3 lg:flex motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out ${
         isDockHidden ? "translate-y-[calc(100%+2rem)]" : "translate-y-0"
       }`}
       data-site-nav
@@ -123,29 +119,43 @@ export default function SiteNav({ socialLinks }: SiteNavProps) {
           className="pointer-events-none absolute inset-px rounded-full border border-black/18"
         />
 
-        <nav
-          aria-label="Social links"
-          className="relative flex items-center justify-center gap-0.5 px-0.5 sm:gap-1 sm:px-1"
-        >
-          {visibleSocialLinks.map((link) => {
-            const iconKey = link.label.toLowerCase();
-            const Icon = SOCIAL_ICON_MAP[iconKey];
-            const iconClassName = SOCIAL_ICON_CLASS_MAP[iconKey] ?? "h-6 w-6";
-
-            return (
-              <a
-                key={link.label}
-                aria-label={link.label}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/68 transition-colors duration-150 hover:text-white sm:h-11 sm:w-11"
-                href={link.url}
-                {...externalLinkProps(link.url)}
-              >
-                <Icon className={iconClassName} />
-              </a>
-            );
-          })}
-        </nav>
+        {children}
       </div>
     </header>
   );
+}
+
+export default function SiteNav({ socialLinks, inline = false }: SiteNavProps) {
+  const visibleLinks = socialLinks.filter(link => Object.hasOwn(SOCIAL_ICON_MAP, link.label.toLowerCase()));
+  if (visibleLinks.length === 0) return null;
+
+  const nav = (
+    <nav
+      aria-label="Social links"
+      className={inline
+        ? "mt-4 flex flex-wrap gap-2 lg:hidden"
+        : "relative flex items-center justify-center gap-1 px-1"}
+    >
+      {visibleLinks.map(link => {
+        const key = link.label.toLowerCase();
+        const Icon = SOCIAL_ICON_MAP[key];
+        return (
+          <a
+            key={link.label}
+            aria-label={link.label}
+            href={link.url}
+            {...externalLinkProps(link.url)}
+            className={inline
+              ? "inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-3 text-sm text-white/80 hover:border-work-accent hover:text-white focus-visible:outline-2 focus-visible:outline-work-accent"
+              : "flex size-11 shrink-0 items-center justify-center rounded-full text-white/68 transition-colors duration-150 hover:text-white"}
+          >
+            <Icon className={inline ? "size-4" : SOCIAL_ICON_CLASS_MAP[key]} />
+            {inline && link.label}
+          </a>
+        );
+      })}
+    </nav>
+  );
+
+  return inline ? nav : <FloatingSocialDock>{nav}</FloatingSocialDock>;
 }

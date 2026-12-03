@@ -48,6 +48,7 @@ export default function Index() {
         projects={projects}
         reachOut={reachOut}
         reachStats={reachStats}
+        socialLinks={socialLinks}
         workExperience={workExperience}
       />
       <AboutSection
