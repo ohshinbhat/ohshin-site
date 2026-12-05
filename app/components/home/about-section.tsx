@@ -45,6 +45,7 @@ export default function AboutSection({
     <section
       ref={sectionRef}
       id="about"
+      aria-labelledby="about-heading"
       className="relative isolate min-h-screen-nav overflow-hidden bg-ink font-mono text-fog"
     >
       <div
@@ -64,14 +65,19 @@ export default function AboutSection({
         })}
       />
       <div className={`${layout.homeContainer} relative z-10 grid gap-8`}>
-        <div>
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0.72, y: 28 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true }}
+          whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+        >
           <header className={surfaces.aboutHeader}>
             <GlassSheen className="left-[-35%] bg-white/[0.045] motion-safe:[animation-delay:-5.5s] motion-safe:[animation-duration:10.8s]" />
-            <h2 className={textStyles.displayTitleStandalone}>
+            <h2 id="about-heading" className={textStyles.displayTitleStandalone}>
               about
             </h2>
           </header>
-        </div>
+        </motion.div>
 
         <motion.div
           className="relative isolate min-w-0 w-full overflow-hidden rounded-[1.5rem] bg-white/[0.07] shadow-[0_24px_100px_rgba(0,0,0,0.42),0_0_64px_rgba(211,23,10,0.12),inset_0_1px_0_rgba(255,255,255,0.12)] ring-1 ring-white/12 backdrop-blur-2xl motion-safe:animate-glass-breathe motion-safe:[animation-delay:-2.8s] motion-safe:[animation-duration:12.2s] sm:rounded-[2rem] lg:rounded-[2.35rem]"

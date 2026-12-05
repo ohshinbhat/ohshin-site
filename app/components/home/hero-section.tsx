@@ -61,6 +61,10 @@ export default function HeroSection({
           })}
         />
       </picture>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[clamp(5rem,16svh,11rem)] bg-linear-to-t from-ink to-transparent"
+      />
       <div className="relative z-10 flex min-h-[100svh] items-center justify-center px-4 py-20 text-center sm:px-6">
         <div className="w-full max-w-5xl -translate-y-10 sm:-translate-y-20 lg:-translate-y-24">
           <motion.div

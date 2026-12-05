@@ -1,20 +1,16 @@
 import { motion, useReducedMotion, useSpring, useTransform } from "motion/react";
-import { useEffect } from "react";
+import { useEffect, useId } from "react";
 import type { IconType } from "react-icons";
 import { FaCircleInfo, FaEye, FaInstagram, FaXTwitter } from "react-icons/fa6";
-import { staggerDelay, surfaces } from "../../config/ui";
+import { surfaces } from "../../config/ui";
 import type { ReachStat } from "../../types";
-import GlassSheen from "../ui/glass-sheen";
-import SectionHeadingRow from "../ui/section-heading-row";
 import { usePageViews } from "../page-view-tracker";
 
 interface ReachStripProps {
   stats: ReachStat[];
 }
 
-const STAT_ICON_MAP: Partial<
-  Record<ReachStat["id"], IconType>
-> = {
+const STAT_ICON_MAP: Partial<Record<ReachStat["id"], IconType>> = {
   instagram: FaInstagram,
   visits: FaEye,
   x: FaXTwitter,
@@ -37,19 +33,23 @@ function AnimatedCount({ value }: { value: number }) {
   return <motion.span>{label}</motion.span>;
 }
 
-function StatTooltip({ text }: { text: string }) {
+function StatTooltip({ label, text }: { label: string; text: string }) {
+  const tooltipId = useId();
+
   return (
-    <span className="group/tooltip relative inline-flex">
+    <span className="group/tooltip inline-flex">
       <button
         type="button"
-        aria-label={text}
-        className="inline-flex h-5 w-5 items-center justify-center rounded-full text-white/45 transition-colors duration-200 hover:text-white focus-visible:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/35"
+        aria-label={`About ${label}`}
+        aria-describedby={tooltipId}
+        className="inline-grid size-11 shrink-0 place-items-center rounded-full text-white/70 hover:text-work-accent focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-work-accent motion-safe:transition-colors"
       >
-        <FaCircleInfo className="h-3.5 w-3.5" />
+        <FaCircleInfo aria-hidden="true" className="size-3.5" />
       </button>
       <span
+        id={tooltipId}
         role="tooltip"
-        className="pointer-events-none absolute bottom-[calc(100%+0.55rem)] left-1/2 z-20 w-52 -translate-x-1/2 rounded-xl border border-white/12 bg-theme-black/90 px-3 py-2 font-mono text-[0.58rem] normal-case leading-4 tracking-normal text-white/72 opacity-0 shadow-[0_18px_60px_rgba(0,0,0,0.38)] backdrop-blur-xl transition duration-200 group-hover/tooltip:opacity-100 group-focus-within/tooltip:opacity-100"
+        className="pointer-events-none absolute inset-x-0 bottom-full z-20 mb-1 rounded-xl border border-white/20 bg-neutral-900 p-3 text-[0.8125rem] leading-5 text-white opacity-0 shadow-lg group-hover/tooltip:opacity-100 group-focus-within/tooltip:opacity-100 motion-safe:transition-opacity md:left-auto md:w-72"
       >
         {text}
       </span>
@@ -57,64 +57,28 @@ function StatTooltip({ text }: { text: string }) {
   );
 }
 
-function ReachStatItem({ index, stat }: { index: number; stat: ReachStat }) {
+function ReachStatItem({ stat }: { stat: ReachStat }) {
   const Icon = STAT_ICON_MAP[stat.id] ?? FaEye;
-  const content = (
-    <div
-      className="relative isolate grid min-h-[11rem] min-w-0 overflow-hidden rounded-[1.5rem] bg-theme-black/38 px-4 py-4 shadow-[0_22px_80px_rgba(0,0,0,0.28),0_0_44px_rgba(211,23,10,0.12),inset_0_1px_0_rgba(255,255,255,0.11)] ring-1 ring-white/10 motion-safe:animate-work-reveal sm:min-h-[13rem] sm:rounded-[1.75rem] sm:px-6 sm:py-5"
-      style={{ animationDelay: staggerDelay(index, 220, 80) }}
-    >
-      <div
-        aria-hidden="true"
-        className="absolute -right-14 -top-16 -z-10 h-40 w-40 rounded-full bg-accent/28 blur-2xl motion-safe:animate-reach-pulse"
-        style={{ animationDelay: staggerDelay(index, 0, 640) }}
-      />
-      <div
-        aria-hidden="true"
-        className="absolute -bottom-20 left-1/2 -z-10 h-48 w-48 -translate-x-1/2 rounded-full bg-white/10 blur-3xl motion-safe:animate-reach-pulse"
-        style={{ animationDelay: staggerDelay(index, 900, 520) }}
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 opacity-60 [background:radial-gradient(circle_at_18%_18%,rgba(255,255,255,.10),transparent_34%),radial-gradient(circle_at_80%_90%,rgba(211,23,10,.24),transparent_42%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-white/60 motion-safe:animate-reach-sweep"
-      />
-
-      <div className="relative flex items-center justify-between gap-4 font-mono text-[0.74rem] uppercase tracking-[0.18em] text-white/56 sm:text-[0.82rem]">
-        <div className="flex items-center gap-3">
-          <Icon className="h-6 w-6 text-white/78" />
-          <span>{stat.label}</span>
-        </div>
-        <span className="font-mono text-[0.58rem] text-accent">
-          0{index + 1}
-        </span>
-      </div>
-
-      <div className="relative mt-10 min-w-0 overflow-hidden">
-        <p
-          className="truncate font-metric text-[clamp(1.8rem,4.8vw,4.1rem)] font-semibold uppercase leading-none tracking-[-0.08em] text-white drop-shadow-[0_0_18px_rgba(255,255,255,0.26)]"
-        >
-          <AnimatedCount value={stat.numericValue} />
-        </p>
-        <div className="mt-3 flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-white/70">
-          <span>{stat.metricLabel}</span>
-          {stat.tooltip ? <StatTooltip text={stat.tooltip} /> : null}
-        </div>
-      </div>
-    </div>
-  );
-
-  if (!stat.href) {
-    return content;
-  }
+  const label = stat.id === "visits" ? stat.metricLabel : `${stat.label} ${stat.metricLabel}`;
+  const Tag = stat.href ? "a" : "div";
+  const linkProps = stat.href ? { href: stat.href, rel: "noreferrer", target: "_blank" } : {};
 
   return (
-    <a href={stat.href} rel="noreferrer" target="_blank">
-      {content}
-    </a>
+    <li className="relative flex min-w-0 items-center rounded-xl bg-neutral-900/90 ring-1 ring-inset ring-white/10">
+      <Tag
+        {...linkProps}
+        className="grid min-h-11 min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 rounded-xl px-3 py-2.5 text-white/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-work-accent motion-safe:transition-colors sm:grid-cols-1 sm:gap-y-1.5 sm:px-4 [&:is(a):hover]:bg-white/5 [&:is(a):hover]:text-white"
+      >
+        <span className="flex min-w-0 items-center gap-2 text-[0.8125rem] leading-4 capitalize">
+          <Icon aria-hidden="true" className="size-3.5 shrink-0" />
+          {label}
+        </span>
+        <span className="font-metric text-lg leading-none tracking-tight text-neutral-100 tabular-nums">
+          <AnimatedCount value={stat.numericValue} />
+        </span>
+      </Tag>
+      {stat.tooltip ? <StatTooltip label={stat.label} text={stat.tooltip} /> : null}
+    </li>
   );
 }
 
@@ -122,38 +86,29 @@ export default function ReachStrip({ stats }: ReachStripProps) {
   const pageViews = usePageViews();
   const displayedStats = stats.map(stat => {
     if (stat.id !== "visits" || !pageViews) return stat;
+
+    const unavailableMessage = "Live counting is currently unavailable. Showing the last known total.";
+
     return {
       ...stat,
       numericValue: pageViews.total,
       live: pageViews.live,
       tooltip: pageViews.live
         ? stat.tooltip
-        : `${stat.tooltip} Live counting is currently unavailable. Showing the last known total.`,
+        : [stat.tooltip, unavailableMessage].filter(Boolean).join(" "),
     };
   });
-  return (
-    <section
-      className={`${surfaces.reachPanel} motion-safe:[animation-delay:-8.4s] motion-safe:[animation-duration:14.2s]`}
-    >
-      <GlassSheen className="left-[-42%] bg-white/[0.04] motion-safe:[animation-delay:-1.8s] motion-safe:[animation-duration:13.1s]" />
-      <div
-        aria-hidden="true"
-        className="absolute -left-24 -top-28 -z-10 h-72 w-72 rounded-full bg-accent/28 blur-3xl motion-safe:animate-reach-pulse motion-safe:[animation-delay:-2.2s]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute -right-20 top-10 -z-10 h-64 w-64 rounded-full bg-white/10 blur-3xl motion-safe:animate-reach-pulse motion-safe:[animation-delay:-5.6s]"
-      />
-      <SectionHeadingRow
-        title="reach"
-        titleClassName="font-doto text-[2.25rem] font-black uppercase leading-none tracking-section text-white sm:text-[4.5rem]"
-      />
 
-      <div className="mt-6 grid min-w-0 gap-3 sm:mt-7 sm:gap-4 lg:grid-cols-3">
-        {displayedStats.map((stat, index) => (
-          <ReachStatItem key={stat.id} index={index} stat={stat} />
+  return (
+    <section aria-labelledby="work-reach-heading" className={surfaces.reachPanel}>
+      <h3 id="work-reach-heading" className="font-doto text-2xl font-black uppercase leading-none tracking-section text-neutral-100">
+        reach
+      </h3>
+      <ul className="grid min-w-0 gap-1.5 sm:grid-cols-3 sm:gap-2">
+        {displayedStats.map(stat => (
+          <ReachStatItem key={stat.id} stat={stat} />
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

@@ -1,6 +1,5 @@
 import {
   getHomeContent,
-  getNavigationItems,
   getProjectsSection,
   getReachOutSection,
   getSocialLinks,
@@ -8,29 +7,14 @@ import {
 } from "./site-content.server";
 
 export async function getHomePageContent() {
-  const [home, navigationItems, socialLinks] =
-    await Promise.all([
-      getHomeContent(),
-      getNavigationItems(),
-      getSocialLinks(),
-    ]);
-
-  return {
-    home,
-    navigationItems,
-    socialLinks,
-  };
-}
-
-export async function getWorkPageContent() {
   const [
-    navigationItems,
+    home,
     projects,
     reachOut,
     socialLinks,
     workExperience,
   ] = await Promise.all([
-    getNavigationItems(),
+    getHomeContent(),
     getProjectsSection(),
     getReachOutSection(),
     getSocialLinks(),
@@ -38,7 +22,7 @@ export async function getWorkPageContent() {
   ]);
 
   return {
-    navigationItems,
+    home,
     projects,
     reachOut,
     socialLinks,

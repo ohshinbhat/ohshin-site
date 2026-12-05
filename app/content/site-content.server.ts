@@ -4,14 +4,12 @@ import type { ZodType } from "zod";
 import {
   filterPublishedProjects,
   filterPublishedWorkExperiences,
-  filterVisibleNavItems,
   ensureUniqueBy,
   sortProjects,
   sortWorkExperiences,
 } from "./mappers";
 import {
   HomeContentSchema,
-  NavigationItemSchema,
   ProjectsSectionSchema,
   ReachOutSectionSchema,
   SocialLinkSchema,
@@ -20,7 +18,6 @@ import {
 import type {
   SiteReachOutSection,
   SiteHomeContent,
-  SiteNavigationItem,
   SiteProjectsSection,
   SiteSocialLink,
   SiteWorkExperienceSection,
@@ -73,15 +70,6 @@ export async function getWorkExperienceSection(): Promise<SiteWorkExperienceSect
     ...content,
     items: sortWorkExperiences(filterPublishedWorkExperiences(items)),
   };
-}
-
-export async function getNavigationItems(): Promise<SiteNavigationItem[]> {
-  const items = await loadJsonFile(
-    "navigation.json",
-    NavigationItemSchema.array(),
-  );
-
-  return filterVisibleNavItems(items);
 }
 
 export async function getSocialLinks(): Promise<SiteSocialLink[]> {

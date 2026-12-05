@@ -1,5 +1,4 @@
 import type {
-  SiteNavigationItem,
   SiteProject,
   SiteWorkExperience,
 } from "../types";
@@ -34,7 +33,7 @@ export function sortProjects(projects: SiteProject[]): SiteProject[] {
       return left.sortOrder - right.sortOrder;
     }
 
-    return right.year - left.year;
+    return (right.year ?? 0) - (left.year ?? 0);
   });
 }
 
@@ -58,10 +57,4 @@ export function filterPublishedWorkExperiences(
   items: SiteWorkExperience[],
 ): SiteWorkExperience[] {
   return items.filter((item) => item.published);
-}
-
-export function filterVisibleNavItems(
-  items: SiteNavigationItem[],
-): SiteNavigationItem[] {
-  return items.filter((item) => item.visible);
 }
