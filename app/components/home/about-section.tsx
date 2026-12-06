@@ -71,7 +71,7 @@ export default function AboutSection({
           viewport={{ once: true }}
           whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
         >
-          <header className={surfaces.aboutHeader}>
+          <header className={surfaces.sectionHeader}>
             <GlassSheen className="left-[-35%] bg-white/[0.045] motion-safe:[animation-delay:-5.5s] motion-safe:[animation-duration:10.8s]" />
             <h2 id="about-heading" className={textStyles.displayTitleStandalone}>
               about

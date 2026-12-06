@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, type MotionProps } from "motion/react";
-import { layout, surfaces } from "../../config/ui";
+import { layout, surfaces, textStyles } from "../../config/ui";
 import type {
   SiteReachOutSection,
   ReachStat,
@@ -45,23 +45,11 @@ export default function ProjectsSection({
     >
       <div className={cn(layout.pageContainer, "relative z-10 grid content-start gap-4 pb-8 sm:gap-5 lg:gap-6")}>
         <motion.div {...reveal}>
-          <header className={surfaces.workHeader}>
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(#f0443838_1px,transparent_1px)] bg-size-[7px_7px] mask-[linear-gradient(100deg,transparent_5%,black_60%,transparent_100%)]" />
-            <GlassSheen className="left-[-35%] bg-white/[0.045] motion-safe:[animation-delay:-2.4s] motion-safe:[animation-duration:10.2s]" />
-            <h2 id="work-heading" className="font-doto text-[clamp(3.75rem,8vw,7rem)] font-black uppercase leading-[0.85] tracking-section text-work-accent">
+          <header className={surfaces.sectionHeader}>
+            <GlassSheen className="left-[-35%] bg-white/[0.045] motion-safe:[animation-delay:-5.5s] motion-safe:[animation-duration:10.8s]" />
+            <h2 id="work-heading" className={textStyles.displayTitleStandalone}>
               work
             </h2>
-            <nav aria-label="Work sections" className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-stone-300 sm:gap-x-6">
-              {[
-                ["Experience", "#experience"],
-                ["Projects", "#work-projects"],
-                ["Reach out", "#reach-out"],
-              ].map(([label, href]) => (
-                <a key={href} href={href} className="inline-flex min-h-11 items-center underline decoration-stone-600 underline-offset-[0.35em] hover:text-white hover:decoration-work-accent focus-visible:outline-work-accent">
-                  {label}
-                </a>
-              ))}
-            </nav>
           </header>
         </motion.div>
 
