@@ -1,12 +1,10 @@
-import {
-  layout,
-  surfaces,
-  textStyles,
-} from "../../config/ui";
+import { motion, useReducedMotion, type MotionProps } from "motion/react";
+import { layout, surfaces, textStyles } from "../../config/ui";
 import type {
   SiteReachOutSection,
   ReachStat,
   SiteProjectsSection,
+  SiteSocialLink,
   SiteWorkExperienceSection,
 } from "../../types";
 import { cn } from "../../utils/cn";
@@ -15,12 +13,12 @@ import ReachOutSection from "./reach-out-section";
 import ReachStrip from "./reach-strip";
 import WorkExperienceColumn from "./work-experience-column";
 import GlassSheen from "../ui/glass-sheen";
-import SectionHeadingRow from "../ui/section-heading-row";
 
 interface ProjectsSectionProps {
   projects: SiteProjectsSection;
   reachOut: SiteReachOutSection;
   reachStats: ReachStat[];
+  socialLinks: SiteSocialLink[];
   workExperience: SiteWorkExperienceSection;
 }
 
@@ -28,68 +26,60 @@ export default function ProjectsSection({
   projects,
   reachOut,
   reachStats,
+  socialLinks,
   workExperience,
 }: ProjectsSectionProps) {
+  const reducedMotion = useReducedMotion();
+  const reveal: MotionProps = reducedMotion ? {} : {
+    initial: { opacity: 0.72, y: 28 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true },
+    transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+  };
+
   return (
     <section
       id="projects"
-      className="relative isolate min-h-screen overflow-hidden bg-accent text-fog [--ledger-accent:#D3170A]"
+      aria-labelledby="work-heading"
+      className="relative isolate min-h-screen overflow-hidden bg-ink text-fog"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-28 top-24 -z-10 h-[34rem] w-[34rem] rounded-full bg-white/10 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-32 top-[44rem] -z-10 h-[38rem] w-[38rem] rounded-full bg-theme-black/20 blur-3xl"
-      />
-      <div className={`${layout.pageContainer} relative z-10`}>
-        <div className="motion-safe:animate-work-reveal">
-          <header className={surfaces.workHeader}>
-            <GlassSheen className="left-[-35%] bg-white/[0.045] motion-safe:[animation-delay:-2.4s] motion-safe:[animation-duration:10.2s]" />
-            <h1 className={textStyles.displayTitleStandalone}>
+      <div className={cn(layout.pageContainer, "relative z-10 grid content-start gap-4 pb-8 sm:gap-5 lg:gap-6")}>
+        <motion.div {...reveal}>
+          <header className={surfaces.sectionHeader}>
+            <GlassSheen className="left-[-35%] bg-white/[0.045] motion-safe:[animation-delay:-5.5s] motion-safe:[animation-duration:10.8s]" />
+            <h2 id="work-heading" className={textStyles.displayTitleStandalone}>
               work
-            </h1>
+            </h2>
           </header>
-        </div>
+        </motion.div>
 
-        <div className="motion-safe:animate-work-reveal py-10 [animation-delay:160ms] lg:py-12">
-          <ReachStrip stats={reachStats} />
-        </div>
-
-        <div className="grid gap-8 py-4 lg:grid-cols-[minmax(18rem,0.56fr)_minmax(0,1fr)] lg:gap-8 lg:py-6">
-          <aside className="motion-safe:animate-work-reveal min-w-0 [animation-delay:220ms]">
+        <div className="grid items-start gap-4 sm:gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-6">
+          <motion.div {...reveal} className="min-w-0">
             <WorkExperienceColumn
               title={workExperience.sectionTitle}
               items={workExperience.items}
             />
-          </aside>
+          </motion.div>
 
-          <div className="motion-safe:animate-work-reveal min-w-0 [animation-delay:280ms]">
-            <div className={cn(surfaces.workPanel, "motion-safe:[animation-delay:-6.2s] motion-safe:[animation-duration:13.4s]")}>
-              <GlassSheen className="left-[-45%] bg-white/[0.035] motion-safe:[animation-delay:-4.8s] motion-safe:[animation-duration:11.6s]" />
-              <SectionHeadingRow
-                title={projects.sectionTitle}
-                titleClassName={textStyles.panelTitle}
-              />
-
-              <div className="mt-6 grid gap-3">
-                {projects.items.map((project, index) => (
-                  <ProjectCard
-                    key={project.id}
-                    project={project}
-                    revealIndex={index}
-                    serial={String(index + 1).padStart(2, "0")}
-                  />
-                ))}
-              </div>
+          <motion.section {...reveal} id="work-projects" aria-labelledby="work-projects-heading" className={cn(surfaces.workPanel, "scroll-mt-4")}>
+            <h3 id="work-projects-heading" className="font-doto text-[1.75rem] font-black uppercase leading-none tracking-section text-white sm:text-[2rem]">
+              {projects.sectionTitle}
+            </h3>
+            <div className="mt-4 grid gap-2.5">
+              {projects.items.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
             </div>
-          </div>
+          </motion.section>
         </div>
 
-        <div className="motion-safe:animate-work-reveal py-8 [animation-delay:340ms] lg:py-10">
-          <ReachOutSection content={reachOut} />
-        </div>
+        <motion.div {...reveal} className="min-w-0">
+          <ReachStrip stats={reachStats} />
+        </motion.div>
+
+        <motion.div {...reveal} id="reach-out" className="min-w-0 scroll-mt-4">
+          <ReachOutSection content={reachOut} socialLinks={socialLinks} />
+        </motion.div>
       </div>
     </section>
   );

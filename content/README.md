@@ -6,9 +6,8 @@ This portfolio uses git-backed content files so routine updates do not require R
 
 - `content/site/home.json`: hero copy, about paragraphs, Spotify playlists, and books
 - `content/site/projects.json`: project section headings and project cards
-- `content/site/reach-out.json`: bottom work-page contact funnels and CTAs
+- `content/site/reach-out.json`: Work section contact copy and links
 - `content/site/work-experience.json`: work experience section heading and entries
-- `content/site/navigation.json`: primary navigation items
 - `content/site/social-links.json`: reusable outbound profile links
 
 ## Project fields
