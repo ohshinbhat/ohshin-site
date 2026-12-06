@@ -67,13 +67,13 @@ function ReachStatItem({ stat }: { stat: ReachStat }) {
     <li className="relative flex min-w-0 items-center rounded-xl bg-neutral-900/90 ring-1 ring-inset ring-white/10">
       <Tag
         {...linkProps}
-        className="grid min-h-11 min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 rounded-xl px-3 py-2.5 text-white/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-work-accent motion-safe:transition-colors sm:grid-cols-1 sm:gap-y-1.5 sm:px-4 [&:is(a):hover]:bg-white/5 [&:is(a):hover]:text-white"
+        className="grid min-h-12 min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 rounded-xl px-3 py-3 text-white/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-work-accent motion-safe:transition-colors sm:grid-cols-1 sm:gap-y-1.5 md:px-4 [&:is(a):hover]:bg-white/5 [&:is(a):hover]:text-white"
       >
         <span className="flex min-w-0 items-center gap-2 text-[0.8125rem] leading-4 capitalize">
           <Icon aria-hidden="true" className="size-3.5 shrink-0" />
           {label}
         </span>
-        <span className="font-metric text-lg leading-none tracking-tight text-neutral-100 tabular-nums">
+        <span className="font-metric text-xl leading-none tracking-tight text-neutral-100 tabular-nums sm:text-[1.375rem]">
           <AnimatedCount value={stat.numericValue} />
         </span>
       </Tag>
@@ -101,7 +101,7 @@ export default function ReachStrip({ stats }: ReachStripProps) {
 
   return (
     <section aria-labelledby="work-reach-heading" className={surfaces.reachPanel}>
-      <h3 id="work-reach-heading" className="font-doto text-2xl font-black uppercase leading-none tracking-section text-neutral-100">
+      <h3 id="work-reach-heading" className="font-doto text-[1.75rem] font-black uppercase leading-none tracking-section text-neutral-100 sm:text-[2rem]">
         reach
       </h3>
       <ul className="grid min-w-0 gap-1.5 sm:grid-cols-3 sm:gap-2">
